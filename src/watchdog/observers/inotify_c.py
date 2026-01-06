@@ -290,7 +290,10 @@ class Inotify:
                         events.append(e)
                 for filename in filenames:
                     full_path = os.path.join(root, filename)
-                    wd_parent_dir = self._wd_for_path[os.path.dirname(full_path)]
+                    try:
+                        wd_parent_dir = self._wd_for_path[os.path.dirname(full_path)]
+                    except KeyError:
+                        continue  # 父目录已被删除，跳过
                     e = InotifyEvent(
                         wd_parent_dir,
                         InotifyConstants.IN_CREATE,
